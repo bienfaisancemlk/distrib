@@ -153,6 +153,25 @@ fieldset.regimes legend svg{vertical-align:-3px}
 .chk input{width:22px;height:22px;accent-color:#B35900;flex-shrink:0}
 .chk:has(input:checked){border-color:#F08C00;background:#FFF1DE}
 .fin-btn.bleu{color:#245E8F;border-color:#245E8F}
+/* Aperçu avant impression */
+#zone-impression{display:none}
+body.impression #zone-impression{display:flex;flex-direction:column;position:fixed;inset:0;z-index:50;background:#DDE3E8}
+body.impression #app,body.impression nav{visibility:hidden}
+.imp-barre{display:flex;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#245E8F}
+.imp-barre button{height:48px;border-radius:12px;border:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:6px;padding:0 16px}
+.imp-fermer{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)!important}
+.imp-go{background:#fff;color:#245E8F}
+.imp-page{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px}
+.imp-page>div{background:#fff;padding:14px;min-width:680px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.impression #app,body.impression nav,body.impression .toast,body.impression #toast{display:none!important}
+  body.impression #zone-impression{position:static;display:block;background:#fff}
+  .imp-barre{display:none!important}
+  .imp-page{overflow:visible;padding:0}
+  .imp-page>div{box-shadow:none;padding:0;min-width:0}
+}
 /* Fiche colis (préparateurs) */
 .fiche-colis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .tuile{background:#fff;color:var(--ink);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:5px solid #9DB8D0}
@@ -447,7 +466,7 @@ body.menu-haut #toast{bottom:auto;top:76px}
 <script>
 /* ===================== État ===================== */
 /* ====== CONFIGURATION : collez ici l'URL de votre script Google (elle se termine par /exec) ====== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbw8P9qv8TEOu4pVne-Dzi9mXmq2xVnB1ofj_kq1YGXMyd22b3mfdNov-BDRsbAEvyaHUQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbz2h_EbTpeRSgYbcwV_d1aGev1mcPd2UhHIqwtEtFDXsLmDFLZysowR1eZpGCoLbSEcjA/exec';
 /* ============================================================================================ */
 
 const REGIMES_BASE = ['Mange de tout', 'Sans porc', 'Halal', 'Végétarien'];                         // choix principal (fiche papier)
@@ -457,7 +476,7 @@ const TYPES_CAPSULES = ['Nespresso', 'Dolce Gusto', 'Senseo', 'Tassimo'];
 const STATUT_ATTENTE = 'En attente';
 const STATUT_PAYE = 'Payé';     // passé à la caisse, colis pas encore remis
 const STATUT_SERVI = 'Servi';   // colis remis
-const VERSION_APPLI = '07/12/2026 – fiche colis pour les préparateurs + colonnes Excel';
+const VERSION_APPLI = '08/12/2026 – impression de la feuille de préparation';
 // Onglet de la file mémorisé sur chaque téléphone (la caisse sur « Caisse », l'équipe des colis sur « À servir »)
 function lireOnglet() { try { const t = localStorage.getItem('fa_onglet'); return ['attente', 'aservir', 'servis'].includes(t) ? t : 'attente'; } catch (_) { return 'attente'; } }
 function memoriserOnglet(t) { try { localStorage.setItem('fa_onglet', t); } catch (_) {} }
@@ -492,6 +511,7 @@ const PATHS = {
   haut: '<path d="m18 15-6-6-6 6"/>',
   bas: '<path d="m6 9 6 6 6-6"/>',
   deplacer: '<path d="M7 4v16"/><path d="m3 8 4-4 4 4"/><path d="M17 20V4"/><path d="m13 16 4 4 4-4"/>',
+  imprimer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>',
   caisse: '<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10h.01"/><path d="M18 15h.01"/>',
   colis: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
@@ -1349,7 +1369,8 @@ function viewFile() {
   ${S.tab === 'attente' && attente.length >= 2 ? `<div class="fin-file" style="padding-bottom:6px"><button type="button" class="fin-btn" data-action="reorg">${ic('deplacer', 18)} Modifier l'ordre de la file</button></div>` : ''}
   <div class="list list-file ${densite(liste.length)}">${lignes}</div>
   ${S.passages.length ? `<div class="fin-file ${densite(liste.length) ? 'serre' : ''}">
-    <button type="button" class="fin-btn bleu" data-action="preparation">${ic('colis', 18)} Feuille de préparation des colis</button>
+    <button type="button" class="fin-btn bleu" data-action="imprimerPreparation">${ic('imprimer', 18)} Imprimer la feuille de préparation</button>
+    <button type="button" class="fin-btn bleu" data-action="preparation">${ic('colis', 18)} Feuille de préparation (PDF)</button>
     <button type="button" class="fin-btn" data-action="cloturer">${ic('doc', 18)} Clôturer · rapport PDF</button>
     ${S.dernierRapport ? `<button type="button" class="fin-btn" data-action="ouvrirRapport">${ic('doc', 18)} Voir le rapport du jour</button>` : ''}
     <button type="button" class="fin-btn danger" data-action="reinit">Réinitialiser la file</button>
@@ -1552,6 +1573,48 @@ async function feuillePreparation() {
   } catch (e) { toast(msg(e)); }
   finally { S.busy = false; }
 }
+
+/* ---------- Impression directe (imprimante A4) ---------- */
+// La feuille est affichée dans l'application (aperçu), puis imprimée avec la fonction
+// d'impression du téléphone ou de l'ordinateur (Android : imprimante Wi-Fi / « Enregistrer en PDF »).
+async function ouvrirImpression() {
+  if (S.busy) return;
+  S.busy = true;
+  await chaine;
+  toast('Préparation de la feuille…');
+  try {
+    const r = await api('feuillePreparation', 'html');
+    let zone = el('zone-impression');
+    if (!zone) {
+      zone = document.createElement('div');
+      zone.id = 'zone-impression';
+      zone.innerHTML = `<div class="imp-barre">
+          <button type="button" class="imp-fermer" data-action="fermerImpression">${ic('close', 22)} Fermer</button>
+          <button type="button" class="imp-go" data-action="imprimer">${ic('imprimer', 20)} Imprimer</button>
+        </div><div class="imp-page"></div>`;
+      zone.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-action]');
+        if (!b) return;
+        if (b.dataset.action === 'imprimer') imprimerMaintenant();
+        if (b.dataset.action === 'fermerImpression') fermerImpression();
+      });
+      document.body.appendChild(zone);
+    }
+    // feuille dans une « bulle » (shadow DOM) : ses styles ne touchent pas l'application
+    const page = zone.querySelector('.imp-page');
+    const hote = document.createElement('div');
+    page.replaceChildren(hote);
+    const ombre = hote.attachShadow({ mode: 'open' });
+    const style = (r.html.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].replace(/(^|\})body\{/, '$1.feuille{');
+    const corps = (r.html.match(/<body>([\s\S]*)<\/body>/) || [, r.html])[1];
+    ombre.innerHTML = `<style>${style}</style><div class="feuille">${corps}</div>`;
+    document.body.classList.add('impression');
+    el('toast').hidden = true;
+  } catch (e) { toast(msg(e)); }
+  finally { S.busy = false; }
+}
+function imprimerMaintenant() { try { window.print(); } catch (_) { toast('Impression impossible sur cet appareil : utilisez « Feuille de préparation (PDF) »'); } }
+function fermerImpression() { document.body.classList.remove('impression'); const z = el('zone-impression'); if (z) z.remove(); }
 
 async function cloturer() {
   if (S.busy) return;
@@ -2156,6 +2219,9 @@ $app.addEventListener('click', ev => {
     case 'reinit': reinitFile(); break;
     case 'cloturer': cloturer(); break;
     case 'preparation': feuillePreparation(); break;
+    case 'imprimerPreparation': ouvrirImpression(); break;
+    case 'imprimer': imprimerMaintenant(); break;
+    case 'fermerImpression': fermerImpression(); break;
     case 'ouvrirRapport': if (S.dernierRapport) ouvrirRapport(S.dernierRapport.url); break;
     case 'rapide': pointerRapide(); break;
     case 'synchro': synchroniser(); break;
