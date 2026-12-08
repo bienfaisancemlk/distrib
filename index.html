@@ -127,8 +127,8 @@ body.menu-haut #app::-webkit-scrollbar{display:none}
 .bloc-colis .bc-sexe{font-size:16px;color:#245E8F;margin-left:6px;white-space:nowrap}
 .bloc-colis .bc-ages{font-size:15px;color:#3D4A45}
 .bloc-colis .bc-cafe{font-size:16px;font-weight:700;color:#6B3E1E}
-.regime-choix.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
-.regime-choix.trois .chk{flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:14px}
+.regime-choix.base{grid-template-columns:repeat(2,minmax(0,1fr))}
+.regime-choix.base .chk{font-size:15px}
 details.autres summary{cursor:pointer;font-weight:600;color:#7A3E00;font-size:15px;padding:4px 0}
 details.autres[open]{display:flex;flex-direction:column;gap:10px}
 fieldset.regimes.cafe{border-color:#D9BFA5;background:#FBF6F1}
@@ -153,6 +153,28 @@ fieldset.regimes legend svg{vertical-align:-3px}
 .chk input{width:22px;height:22px;accent-color:#B35900;flex-shrink:0}
 .chk:has(input:checked){border-color:#F08C00;background:#FFF1DE}
 .fin-btn.bleu{color:#245E8F;border-color:#245E8F}
+/* Fiche colis (préparateurs) */
+.fiche-colis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tuile{background:#fff;color:var(--ink);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:5px solid #9DB8D0}
+.tuile.large{grid-column:1/-1}
+.tuile .t-titre{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#55615C;display:flex;align-items:center;gap:4px}
+.tuile .t-val{font-size:19px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.tuile .t-det{font-size:13px;color:#3D4A45;line-height:1.3}
+.tuile .t-det b{font-size:15px;color:#245E8F}
+.tuile.alerte{border-top-color:#F08C00;background:#FFF4E5}.tuile.alerte .t-val{color:#B35900}
+.tuile.cafe{border-top-color:#8B5A2B}.tuile.cafe .t-val{color:#6B3E1E}
+.tuile.hyg{border-top-color:#C2255C}.tuile.hyg .t-val{color:#A61E4D;font-size:17px}
+.tuile.rem{border-top-color:#868E96}.tuile.rem .t-val{font-size:16px;font-weight:700}
+.tuile.vide .t-val{color:#9AA39F;font-weight:600}
+.absent-colis{display:flex;flex-direction:column;gap:6px;border:2px dashed rgba(255,255,255,.6);border-radius:14px;padding:8px}
+.absent-colis .ac-titre{font-weight:800;font-size:16px}
+.absent-colis small{font-weight:500;opacity:.85}
+.minis{display:flex;flex-wrap:wrap;gap:4px}
+.mini{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E6EEF6;color:#16324D}
+.mini svg{flex-shrink:0}
+.mini.alerte{background:#FFE8CC;color:#7A3E00}.mini.cafe{background:#EFE3D6;color:#4A2C17}
+.mini.hyg{background:#FCE4EC;color:#A61E4D}.mini.rem{background:#ECEAE4;color:#3D4A45;font-weight:600}
+.pl-abs{margin-top:4px}
 /* Postes de préparation */
 .postes-reglage{margin:0 20px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#245E8F;font-weight:700;font-size:15px}
 .postes-reglage svg{vertical-align:-4px}
@@ -425,17 +447,17 @@ body.menu-haut #toast{bottom:auto;top:76px}
 <script>
 /* ===================== État ===================== */
 /* ====== CONFIGURATION : collez ici l'URL de votre script Google (elle se termine par /exec) ====== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbytsVST93aulK7uEUiTHReZC-2mby49c5zDe_neqJhRiVM9GIH7a6Up-Kx3K_rjtVrUCA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbw8P9qv8TEOu4pVne-Dzi9mXmq2xVnB1ofj_kq1YGXMyd22b3mfdNov-BDRsbAEvyaHUQ/exec';
 /* ============================================================================================ */
 
-const REGIMES_BASE = ['Mange de tout', 'Sans porc', 'Halal'];                         // choix principal (fiche papier)
-const REGIMES_AUTRES = ['Végétarien', 'Sans gluten', 'Sans lactose', 'Diabétique'];   // restrictions en plus, si besoin
+const REGIMES_BASE = ['Mange de tout', 'Sans porc', 'Halal', 'Végétarien'];                         // choix principal (fiche papier)
+const REGIMES_AUTRES = ['Sans gluten', 'Sans lactose', 'Diabétique'];   // restrictions en plus, si besoin
 const CAFES = ['Soluble', 'Moulu', 'Capsules', 'Pas de café'];
 const TYPES_CAPSULES = ['Nespresso', 'Dolce Gusto', 'Senseo', 'Tassimo'];
 const STATUT_ATTENTE = 'En attente';
 const STATUT_PAYE = 'Payé';     // passé à la caisse, colis pas encore remis
 const STATUT_SERVI = 'Servi';   // colis remis
-const VERSION_APPLI = '06/12/2026 – composition du foyer, régime et café';
+const VERSION_APPLI = '07/12/2026 – fiche colis pour les préparateurs + colonnes Excel';
 // Onglet de la file mémorisé sur chaque téléphone (la caisse sur « Caisse », l'équipe des colis sur « À servir »)
 function lireOnglet() { try { const t = localStorage.getItem('fa_onglet'); return ['attente', 'aservir', 'servis'].includes(t) ? t : 'attente'; } catch (_) { return 'attente'; } }
 function memoriserOnglet(t) { try { localStorage.setItem('fa_onglet', t); } catch (_) {} }
@@ -475,6 +497,7 @@ const PATHS = {
   colis: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
   remis: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   cafe: '<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/>',
+  hygiene: '<path d="M12 2.7c3 3.9 6 7.3 6 11.3a6 6 0 0 1-12 0c0-4 3-7.4 6-11.3z"/>',
   repas: '<path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 4 3 4"/>',
   note: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
 };
@@ -541,6 +564,60 @@ function compoAges(b) {
   return [[k.bebe, 'bébé'], [k.enfant, 'enfant'], [k.jeune, 'jeune'], [k.adulte, 'adulte'], [k.senior, 'senior']]
     .filter(x => x[0]).map(x => `${x[0]} ${x[1]}${x[0] > 1 ? 's' : ''}`).join(', ');
 }
+/**
+ * Produits d'hygiène déduits de la composition (le fichier compte sexe et âges séparément) :
+ * 'oui' = certain, 'verifier' = possible selon les âges, '' = non.
+ * Serviettes : au moins une femme de 15 à 59 ans. Rasoirs : au moins un homme de 15 ans et plus.
+ */
+function hygieneDe(b) {
+  const k = b && b.compo;
+  if (!k) return null;
+  const petits = (k.bebe || 0) + (k.enfant || 0);
+  return {
+    serviettes: k.femmes - petits - (k.senior || 0) > 0 ? 'oui' : (k.femmes > 0 && (k.jeune || 0) + (k.adulte || 0) > 0 ? 'verifier' : ''),
+    rasoirs: k.hommes - petits > 0 ? 'oui' : (k.hommes > 0 && (k.jeune || 0) + (k.adulte || 0) + (k.senior || 0) > 0 ? 'verifier' : '')
+  };
+}
+function hygieneListe(b) {
+  const x = hygieneDe(b);
+  if (!x) return null;
+  const l = [];
+  if (x.serviettes) l.push(x.serviettes === 'oui' ? 'Serviettes' : 'Serviettes ?');
+  if (x.rasoirs) l.push(x.rasoirs === 'oui' ? 'Rasoirs' : 'Rasoirs ?');
+  return l;
+}
+const cafeCourt = c => String(c || '').replace(/^Capsules : /, 'Capsules ');
+function regimeTxt(b) {
+  const r = restrictions(b);
+  return r.length ? r.join(' · ') : (b && b.regime && b.regime.includes('Mange de tout') ? 'Mange de tout' : '');
+}
+
+/** Fiche colis pour les préparateurs : 4 cases (foyer, régime, café, hygiène) + remarque. Sans prix ni dette. */
+function ficheColis(b) {
+  if (!b) return '<div class="fiche-colis"><div class="tuile large vide"><span class="t-val">Personne hors liste : pas de fiche</span></div></div>';
+  const tuile = (icone, titre, valeur, detail, classe) => `<div class="tuile ${classe || ''}"><span class="t-titre">${ic(icone, 15, 2.4)} ${titre}</span>
+    <span class="t-val">${valeur}</span>${detail ? `<span class="t-det">${detail}</span>` : ''}</div>`;
+  const r = restrictions(b), hl = hygieneListe(b);
+  return `<div class="fiche-colis">
+    ${tuile('users', 'Foyer', b.foyer ? `${b.foyer} pers.` : '—', b.compo ? `<b>${compoSexe(b)}</b>${compoAges(b) ? '<br>' + esc(compoAges(b)) : ''}` : '', '')}
+    ${tuile('repas', 'Régime', regimeTxt(b) ? esc(regimeTxt(b)) : '—', '', r.length ? 'alerte' : (regimeTxt(b) ? '' : 'vide'))}
+    ${tuile('cafe', 'Café', b.cafe ? esc(cafeCourt(b.cafe)) : '—', '', b.cafe ? 'cafe' : 'vide')}
+    ${tuile('hygiene', 'Hygiène', hl === null ? '—' : (hl.length ? hl.map(esc).join('<br>') : 'Rien'), hl && hl.some(x => x.endsWith('?')) ? '? = selon l\u2019âge' : '', hl && hl.length ? 'hyg' : 'vide')}
+    ${b.remarque ? `<div class="tuile large rem"><span class="t-titre">${ic('note', 15, 2.4)} Remarque</span><span class="t-val">${esc(b.remarque)}</span></div>` : ''}
+  </div>`;
+}
+/** Version courte (une ligne de pastilles) pour la liste « À préparer ». */
+function resumeColis(b) {
+  if (!b) return '<div class="minis"><span class="mini">Hors liste</span></div>';
+  const r = restrictions(b), hl = hygieneListe(b);
+  const m = [`<span class="mini">${ic('users', 13, 2.4)} ${b.foyer || '?'} pers.${b.compo ? ' · ' + compoSexe(b) : ''}</span>`];
+  if (regimeTxt(b)) m.push(`<span class="mini ${r.length ? 'alerte' : ''}">${ic('repas', 13, 2.4)} ${esc(regimeTxt(b))}</span>`);
+  if (b.cafe) m.push(`<span class="mini cafe">${ic('cafe', 13, 2.4)} ${esc(cafeCourt(b.cafe))}</span>`);
+  if (hl && hl.length) m.push(`<span class="mini hyg">${ic('hygiene', 13, 2.4)} ${esc(hl.join(' · '))}</span>`);
+  if (b.remarque) m.push(`<span class="mini rem">${ic('note', 13, 2.4)} ${esc(b.remarque)}</span>`);
+  return `<div class="minis">${m.join('')}</div>`;
+}
+
 /** Étiquettes « régime », « café » et « remarque colis » (petites, pour les listes). */
 function tagRegime(b) {
   if (!aRegime(b)) return '';
@@ -1161,8 +1238,8 @@ function vuePostes(aServir) {
     return colis.map(p => `<section class="poste-carte ${S.nouveaux && S.nouveaux.has(p.numero) ? 'nouveau' : ''}" aria-label="${esc(nom)} : n° ${esc(p.numero)}">
       <div class="pc-haut"><span class="pc-poste">${esc(nom)}</span><span class="qnum ${isP(p.numero) ? 'prio' : ''}">${esc(p.numero)}</span>
         <span class="pc-nom">${nomDe(p)}</span></div>
-      ${blocColis(benefOf(p.id))}
-      ${colisHtml(p) ? `<div class="tags">${colisHtml(p)}</div>` : ''}
+      ${ficheColis(benefOf(p.id))}
+      ${colisDe(p).map(x => `<div class="absent-colis"><span class="ac-titre">${ic('plus', 15, 2.8)} Colis de ${esc(`${x.nom} ${x.prenom}`.trim())} <small>(absent)</small></span>${ficheColis(benefOf(x.id))}</div>`).join('')}
       <div class="pc-btns">
         <button type="button" class="pc-remis" data-action="servi" data-num="${esc(p.numero)}">${ic('check', 20, 2.6)} Colis remis</button>
         <button type="button" class="pc-liberer" data-action="poste" data-num="${esc(p.numero)}" data-poste="">Libérer</button>
@@ -1177,8 +1254,9 @@ function vuePostes(aServir) {
     return `<div class="prep-ligne ${S.nouveaux && S.nouveaux.has(p.numero) ? 'nouveau' : ''}">
       <div class="pl-haut"><span class="qnum ${isP(p.numero) ? 'prio' : ''}">${esc(p.numero)}</span>
         <div class="pl-txt"><span class="name">${nomDe(p)}</span>
-          <span class="sub">${b && b.foyer ? `Foyer ${b.foyer} pers. · ` : ''}payé à ${heure(p.paye)}</span>
-          ${tagRegime(b)}${colisHtml(p)}</div></div>
+          <span class="sub">payé à ${heure(p.paye)}${colisDe(p).length ? ` · <b>${colisDe(p).length + 1} colis</b>` : ''}</span>
+          ${resumeColis(b)}
+          ${colisDe(p).map(x => `<span class="sub pl-abs">${ic('plus', 13, 2.8)} Colis de <b>${esc(`${x.nom} ${x.prenom}`.trim())}</b></span>${resumeColis(benefOf(x.id))}`).join('')}</div></div>
       ${boutonsPostes(p)}
     </div>`;
   }).join('');
@@ -1337,7 +1415,7 @@ function viewForm() {
     </label>
     <fieldset class="regimes">
       <legend>${ic('repas', 18, 2.4)} Régime alimentaire</legend>
-      <div class="regime-choix trois">
+      <div class="regime-choix base">
         ${REGIMES_BASE.map(r => `<label class="chk"><input type="radio" name="f-base" class="f-base" value="${esc(r)}" ${e.regime.includes(r) ? 'checked' : ''}><span>${esc(r)}</span></label>`).join('')}
       </div>
       <details class="autres" ${REGIMES_AUTRES.some(r => e.regime.includes(r)) || e.regime.some(r => r.indexOf('Allergie') === 0) ? 'open' : ''}>
