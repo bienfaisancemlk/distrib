@@ -166,7 +166,7 @@ body.impression #app,body.impression nav{visibility:hidden}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   html,body{height:auto!important;overflow:visible!important;background:#fff!important}
-  body.impression #app,body.impression nav,body.impression .toast,body.impression #toast{display:none!important}
+  body.impression #app,body.impression nav,body.impression #toast{display:none!important}
   body.impression #zone-impression{position:static;display:block;background:#fff}
   .imp-barre{display:none!important}
   .imp-page{overflow:visible;padding:0}
@@ -212,6 +212,7 @@ body.impression #app,body.impression nav{visibility:hidden}
 .pc-btns{display:flex;gap:8px}
 .pc-btns button{height:48px;border:0;border-radius:12px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
 .pc-remis{flex:1;background:#fff;color:#245E8F}
+.pl-remis{height:48px;border:0;border-radius:12px;background:#245E8F;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
 .pc-liberer{padding:0 14px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)!important;font-size:15px!important}
 .postes-libres{margin:8px 20px 4px;color:var(--muted);font-size:14px}
 .prep-liste{display:flex;flex-direction:column;gap:8px;margin:0 20px 12px}
@@ -457,6 +458,72 @@ body.impression #app,body.impression nav{visibility:hidden}
 body.menu-haut #toast{bottom:auto;top:76px}
 #toast[hidden]{display:none}
 #toast button{background:none;border:0;color:#9FE0C4;font-weight:700;font-size:16px;height:40px;flex-shrink:0}
+/* Lecture seule : ce téléphone ne gère pas la file */
+body.lecture-seule [data-action=reorg],body.lecture-seule [data-action=ouvrirInsertion],body.lecture-seule [data-action=ouvrirInsertionHors],
+body.lecture-seule [data-action=reinit],body.lecture-seule [data-action=remettre],body.lecture-seule [data-action=annuler],
+body.lecture-seule [data-action=retirerColis]{display:none!important}
+.gestion{margin:8px 12px 4px;padding:10px 12px;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;line-height:1.3}
+.gestion.moi{background:#E6F4EA;border:2px solid var(--green);color:var(--green-d)}
+.gestion.autre{background:#F2F2F2;border:2px solid #BDBDBD;color:#333}
+.gestion .g-txt{flex:1 1 180px}
+.gestion button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid currentColor;background:#fff;color:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.hist{list-style:none;margin:0;padding:0 12px 90px}
+.hist li{border-bottom:1px solid #E0E0E0;padding:10px 2px;display:grid;grid-template-columns:52px 1fr;gap:2px 8px}
+.hist .h-heure{font-weight:700;font-variant-numeric:tabular-nums;color:#555}
+.hist .h-action{font-weight:700}
+.hist .h-num{display:inline-block;min-width:30px;padding:0 6px;margin-right:4px;border-radius:6px;background:#E6F4EA;color:var(--green-d);font-weight:800;text-align:center}
+.hist .h-sub{grid-column:2;color:#555;font-size:14px}
+.hist li.moi .h-sub b{color:var(--green-d)}
+.hist-outils{display:flex;gap:8px;padding:8px 12px}
+.hist-outils input{flex:1;min-width:0;min-height:44px;font-size:16px;padding:6px 10px;border:2px solid #BDBDBD;border-radius:10px}
+.alerte-script{margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#FDECEA;border:2px solid #C62828;color:#8E1B1B;font-size:14px;line-height:1.35;display:flex;gap:8px;align-items:flex-start}
+.alerte-script svg{flex:0 0 auto;margin-top:2px}
+.stat-sur{font-size:12px;color:var(--muted)}
+.stats-det{margin:-10px 20px 12px;font-size:13px;color:var(--muted)}
+.compteur-pointes{margin:8px 12px 0;padding:8px 12px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px}
+.compteur-pointes b{font-size:20px}
+.compteur-pointes .cp-sur{color:var(--muted)}
+.compteur-pointes .cp-det{flex-basis:100%;font-size:13px;color:var(--muted)}
+
+/* ===== Écran « À servir » optimisé ===== */
+.gestion{margin:6px 12px 2px;padding:6px 10px;gap:6px;font-size:14px}
+.gestion .g-txt{flex:1 1 140px}
+.gestion button{min-height:36px;padding:2px 10px;font-size:13px}
+.pr-aucun{font-weight:600;color:var(--muted)}
+.postes-reglage{margin:6px 20px 6px}
+.prep-ligne.directe{padding:10px;gap:8px;border-top:6px solid #245E8F}
+.prep-ligne.directe .pl-haut{align-items:center}
+.prep-ligne.directe .pl-haut .qnum{min-width:52px;height:44px;font-size:22px}
+.prep-ligne.directe .name{font-size:19px}
+.prep-ligne .fiche-colis .tuile{padding:6px 8px}
+.prep-ligne .fiche-colis .t-val{font-size:17px}
+.prep-ligne .fiche-colis .tuile.hyg .t-val{font-size:15px}
+.prep-ligne .fiche-colis .t-det{font-size:12px}
+.prep-ligne .pl-remis{height:52px;font-size:18px}
+/* Tablette / ordinateur : l'écran À servir s'élargit et les colis se mettent côte à côte */
+@media (min-width: 760px){
+  body.vue-colis #app{max-width:1280px}
+  body.vue-colis .hdr,body.vue-colis .tabs{max-width:760px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  body.vue-colis .gestion{max-width:736px;margin-left:auto;margin-right:auto;width:calc(100% - 24px);box-sizing:border-box}
+  body.vue-colis nav{padding-left:max(12px,calc((100% - 760px) / 2));padding-right:max(12px,calc((100% - 760px) / 2))}
+  body.vue-colis .prep-liste,body.vue-colis .postes-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start;gap:12px}
+  body.vue-colis .prep-liste > .empty{grid-column:1/-1}
+  body.vue-colis .prep-ligne,body.vue-colis .poste-carte{height:100%;box-sizing:border-box}
+  body.vue-colis .prep-ligne.directe .pl-remis{margin-top:auto}
+}
+@media (min-width: 1200px){
+  body.vue-colis .prep-liste,body.vue-colis .postes-liste{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
+.dbl{padding:0 16px 24px;display:flex;flex-direction:column;gap:12px}
+.dbl-intro,.dbl-aide{font-size:14px;line-height:1.4;color:var(--ink);margin:4px 2px}
+.dbl-aide{background:#FFF8E1;border:1px solid #F0C36D;border-radius:12px;padding:10px 12px}
+.dbl-groupe{background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;border-left:5px solid #F08C00}
+.dbl-raison{margin:0;font-size:13px;font-weight:700;color:#B35900;display:flex;gap:6px;align-items:flex-start}
+.dbl-fiche{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:2px solid #E0E0E0;border-radius:12px;padding:8px 10px;color:var(--ink);width:100%}
+.dbl-nom{font-size:17px;font-weight:800}
+.dbl-ligne{font-size:14px;font-weight:700;color:#245E8F}
+.dbl-det{font-size:13px;color:var(--muted)}
+.dbl-pointe{font-size:13px;font-weight:700;color:var(--green-d)}
 </style>
 </head>
 <body>
@@ -466,7 +533,7 @@ body.menu-haut #toast{bottom:auto;top:76px}
 <script>
 /* ===================== État ===================== */
 /* ====== CONFIGURATION : collez ici l'URL de votre script Google (elle se termine par /exec) ====== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbz2h_EbTpeRSgYbcwV_d1aGev1mcPd2UhHIqwtEtFDXsLmDFLZysowR1eZpGCoLbSEcjA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzraykSKW2puNWRVTz9PCbva46dak6mKRYoY52n7yVh0PRTydPv9XTgBzkTWqe5UboVQA/exec';
 /* ============================================================================================ */
 
 const REGIMES_BASE = ['Mange de tout', 'Sans porc', 'Halal', 'Végétarien'];                         // choix principal (fiche papier)
@@ -476,18 +543,20 @@ const TYPES_CAPSULES = ['Nespresso', 'Dolce Gusto', 'Senseo', 'Tassimo'];
 const STATUT_ATTENTE = 'En attente';
 const STATUT_PAYE = 'Payé';     // passé à la caisse, colis pas encore remis
 const STATUT_SERVI = 'Servi';   // colis remis
-const VERSION_APPLI = '08/12/2026 – impression de la feuille de préparation';
+const VERSION_APPLI = '20/12/2026 – rapport Excel avec le PDF';
+const VERSION_SCRIPT_ATTENDUE = '2026-12-20d'; // doit être égale à VERSION_SCRIPT dans Code.gs
 // Onglet de la file mémorisé sur chaque téléphone (la caisse sur « Caisse », l'équipe des colis sur « À servir »)
 function lireOnglet() { try { const t = localStorage.getItem('fa_onglet'); return ['attente', 'aservir', 'servis'].includes(t) ? t : 'attente'; } catch (_) { return 'attente'; } }
 function memoriserOnglet(t) { try { localStorage.setItem('fa_onglet', t); } catch (_) {} }
 // Nombre de postes de préparation (réglé sur le téléphone de l'équipe des colis)
-function lireNbPostes() { try { const n = parseInt(localStorage.getItem('fa_postes'), 10); return n >= 1 && n <= 9 ? n : 4; } catch (_) { return 4; } }
+function lireNbPostes() { try { const n = parseInt(localStorage.getItem('fa_postes'), 10); return n >= 0 && n <= 9 ? n : 0; } catch (_) { return 0; } } // 0 = pas de postes
 function memoriserNbPostes(n) { try { localStorage.setItem('fa_postes', String(n)); } catch (_) {} }
 function libelleStatut(p) { return p.statut === STATUT_SERVI ? 'colis remis' : p.statut === STATUT_PAYE ? 'payé, colis à remettre' : 'en attente'; }
 const S = {
   loaded: false, benef: [], passages: [], today: '',
   view: 'pointage', query: '', queryB: '', filtreB: 'tous', ficheId: null, retour: 'pointage', tab: lireOnglet(), nbPostes: lireNbPostes(), edit: null,
-  busy: false, sync: 'ok', confirmation: null, insertion: null, reorg: null, derniereSynchro: '', prixNouveau: 5, code: '', loginErr: '', procurations: [], procuration: null, queryP: ''
+  busy: false, sync: 'ok', confirmation: null, insertion: null, reorg: null, derniereSynchro: '', prixNouveau: 5, code: '', loginErr: '', procurations: [], procuration: null, queryP: '',
+  gestion: null, historique: null, queryH: '', versionScript: null, doublons: null
 };
 const $app = document.getElementById('app');
 const el = id => document.getElementById(id);
@@ -577,7 +646,7 @@ function tagDette(b) { return aDette(b) ? `<span class="tag dette">${ic('alert',
 function restrictions(b) { return b && b.regime ? b.regime.filter(r => r !== 'Mange de tout') : []; }
 function aRegime(b) { return !!b && ((b.regime && b.regime.length) || !!b.remarque || !!b.cafe); }
 /** Composition du foyer : « ♀ 3 · ♂ 1 » et les âges (colonnes du fichier Excel). */
-function compoSexe(b) { const k = b && b.compo; return k ? `♀ ${k.femmes} · ♂ ${k.hommes}` : ''; }
+function compoSexe(b) { const k = b && b.compo; return k ? `♀ ${Number(k.femmes) || 0} · ♂ ${Number(k.hommes) || 0}` : ''; }
 function compoAges(b) {
   const k = b && b.compo;
   if (!k) return '';
@@ -660,32 +729,20 @@ function blocColis(b) {
 }
 function foyerTxt(b) { return b && b.foyer ? `Foyer ${b.foyer} pers.` : ''; }
 function vide(v) { return v === null || v === undefined || v === '' ? '' : String(v); }
-function passageOf(id) {
-  const p = S.passages.find(x => x.id === id);
-  if (p) return p;
-  // colis récupéré par une autre personne : même numéro et même statut qu'elle
-  const r = S.procurations.find(x => x.id === id);
-  const t = r && S.passages.find(x => x.id === r.recuperePar);
-  return t ? Object.assign({}, r, { numero: t.numero, statut: t.statut, servi: t.servi, arrivee: t.arrivee }) : undefined;
-}
+function passageOf(id) { return S.passages.find(x => x.id === id); }
 /** Colis que la personne p récupère pour des absents. */
 function colisDe(p) { return p ? S.procurations.filter(x => x.recuperePar === p.id) : []; }
-/** Sépare les données du serveur : personnes présentes (la file) et colis récupérés pour des absents. */
+/** Les colis récupérés pour des absents ont leur propre numéro : ils restent dans la file ; on garde juste la liste à part. */
 function separerPassages(liste) {
   S.procurations = liste.filter(x => x.recuperePar);
-  return liste.filter(x => !x.recuperePar);
+  return liste;
 }
-function montantTotal(p) {
-  const l = [p].concat(colisDe(p)).map(x => x.montant).filter(m => typeof m === 'number' && !isNaN(m));
-  return l.length ? l.reduce((a, b) => a + b, 0) : null;
-}
+function montantTotal(p) { return typeof p.montant === 'number' && !isNaN(p.montant) ? p.montant : null; }
+/** Liens « récupère le colis de… » / « colis récupéré par… » (chaque colis a son propre numéro). */
 function colisHtml(p) {
-  return colisDe(p).map(x => {
-    const b = benefOf(x.id);
-    const alertes = [b && b.foyer ? `foyer ${b.foyer}${b.compo ? ' (' + compoSexe(b) + ')' : ''}` : '', restrictions(b).join(', '), b && b.cafe ? 'café : ' + b.cafe : '', b && b.remarque ? b.remarque : '',
-      b && isExpired(b) ? 'aide expirée' : '', aDette(b) ? `dette ${euro(b.dette)}` : ''].filter(Boolean).join(' · ');
-    return `<span class="tag colis">${ic('plus', 13, 2.6)} Colis de ${esc(`${x.nom} ${x.prenom}`.trim())}${x.montant !== null && x.montant !== undefined ? ' · ' + euro(x.montant) : ''}${alertes ? ' · ' + alertes : ''}</span>`;
-  }).join('');
+  const pour = colisDe(p).map(x => `<span class="tag colis">${ic('plus', 13, 2.6)} Récupère aussi le colis de ${esc(`${x.nom} ${x.prenom}`.trim())} · n° ${esc(x.numero)}</span>`).join('');
+  const par = p.recuperePar ? `<span class="tag colis">${ic('users', 13, 2.6)} Colis d'un absent · récupéré par ${esc(p.recupereParNom)}${p.recupereParNum ? ' (n° ' + esc(p.recupereParNum) + ')' : ''}</span>` : '';
+  return par + pour;
 }
 function isP(num) { return String(num).charAt(0) === 'P'; }
 function numVal(num) { return parseInt(String(num).replace('P', ''), 10) || 0; }
@@ -727,7 +784,7 @@ async function api(fn, ...args) {
         method: 'POST',
         // text/plain : évite la requête de contrôle CORS que Google refuse
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ code: S.code, fn, args }),
+        body: JSON.stringify({ code: S.code, fn, args, appareil: { id: APPAREIL.id, nom: APPAREIL.nom } }),
         signal: ctrl.signal,
         redirect: 'follow'
       });
@@ -752,6 +809,28 @@ async function api(fn, ...args) {
 }
 
 /* ---------- Connexion par code d'équipe ---------- */
+/* Identité de ce téléphone (pour l'historique et la gestion de la file) */
+function lireAppareil() {
+  let a = null;
+  try { a = JSON.parse(localStorage.getItem('fa_appareil') || 'null'); } catch (_) {}
+  if (!a || !a.id) {
+    a = { id: (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9]/g, '').slice(0, 24), nom: '' };
+    try { localStorage.setItem('fa_appareil', JSON.stringify(a)); } catch (_) {}
+  }
+  return a;
+}
+const APPAREIL = lireAppareil();
+function nommerAppareil(nom) {
+  APPAREIL.nom = String(nom || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  try { localStorage.setItem('fa_appareil', JSON.stringify(APPAREIL)); } catch (_) {}
+}
+function demanderNomAppareil() {
+  const n = prompt("Nom de ce téléphone (ex. : Accueil, Caisse, Colis, ou votre prénom) :\nIl apparaît dans l'historique des modifications.", APPAREIL.nom || '');
+  if (n === null || !n.trim()) return false;
+  nommerAppareil(n); return true;
+}
+function jeGere() { return !!(S.gestion && S.gestion.id === APPAREIL.id); }
+
 function lireCode() { try { return localStorage.getItem('fa_code') || ''; } catch (_) { return ''; } }
 function memoriserCode(c) { try { c ? localStorage.setItem('fa_code', c) : localStorage.removeItem('fa_code'); } catch (_) {} }
 
@@ -766,6 +845,9 @@ async function seConnecter() {
   const champ = el('login-code');
   const code = champ.value.trim();
   if (!code) { S.loginErr = "Saisissez le code d'accès de l'équipe."; render(); return; }
+  const nomTel = (el('login-nom') && el('login-nom').value.trim()) || '';
+  if (!nomTel) { S.loginErr = 'Donnez un nom à ce téléphone (il apparaît dans l\u2019historique).'; render(); el('login-code').value = code; return; }
+  nommerAppareil(nomTel);
   const btn = el('login-go'); btn.disabled = true; btn.textContent = 'Connexion…';
   S.code = code; S.loginErr = '';
   try {
@@ -788,6 +870,10 @@ function viewLogin() {
       <div class="field">
         <label for="login-code">Code d'accès de l'équipe</label>
         <input id="login-code" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="login-nom">Nom de ce téléphone</label>
+        <input id="login-nom" type="text" autocomplete="off" maxlength="40" placeholder="ex. : Accueil, Caisse, Colis, Marie" value="${esc(APPAREIL.nom)}">
       </div>
       <p class="errmsg" role="alert">${esc(S.loginErr)}</p>
       <button type="submit" class="big" id="login-go">Se connecter</button>
@@ -813,6 +899,8 @@ function appliquer(etat) {
     S.loaded = true;
   }
   S.today = etat.aujourdhui || S.today;
+  if (etat.gestion !== undefined) S.gestion = etat.gestion;
+  S.versionScript = etat.script || '';
   S.passages = fusionnerEnCours(separerPassages(etat.passages || []));
   render();
 }
@@ -864,7 +952,10 @@ function toast(text, action) {
 function render() {
   if (S.view === 'login') { $app.innerHTML = viewLogin(); const c = el('login-code'); if (c) c.focus(); return; }
   if (!S.loaded) { $app.innerHTML = '<p class="empty" style="padding-top:40vh">Chargement…</p>'; return; }
-  const vues = { pointage: viewPointage, fiche: viewFiche, file: viewFile, benef: viewBenef, form: viewForm, import: viewImport, inserer: viewInserer, procuration: viewProcuration };
+  document.body.classList.toggle('lecture-seule', !jeGere());
+  document.body.classList.toggle('vue-colis', S.view === 'file' && S.tab === 'aservir' && !S.reorg);
+  if (!jeGere() && (S.view === 'inserer' || S.reorg)) { S.reorg = null; if (S.view === 'inserer') { S.insertion = null; S.view = 'file'; } }
+  const vues = { pointage: viewPointage, fiche: viewFiche, file: viewFile, benef: viewBenef, form: viewForm, import: viewImport, inserer: viewInserer, procuration: viewProcuration, historique: viewHistorique, doublons: viewDoublons };
   const actif = document.activeElement;
   const garde = actif && actif.id && actif.tagName === 'INPUT' && $app.contains(actif)
     ? { id: actif.id, debut: actif.selectionStart, fin: actif.selectionEnd } : null;
@@ -875,8 +966,18 @@ function render() {
   }
 }
 
+/** Avertissement rouge si le script Google n'est pas à jour (ou si un ancien fichier .gs est resté). */
+function alerteScript() {
+  if (S.versionScript === null) return '';
+  const vus = new Set();
+  const doublon = S.passages.some(p => vus.has(p.numero) || !vus.add(p.numero));
+  if (S.versionScript === VERSION_SCRIPT_ATTENDUE && !doublon) return '';
+  return `<div class="alerte-script" role="alert">${ic('alert', 18, 2.4)} <span><b>Le script Google n'est pas à jour.</b>
+    ${doublon ? 'Deux personnes ont le même numéro dans la file. ' : ''}Version du script : ${esc(S.versionScript || 'ancienne')} (attendue : ${VERSION_SCRIPT_ATTENDUE}).
+    Dans Apps Script : un seul fichier .gs (le nouveau Code.gs), puis Déployer &gt; Gérer les déploiements &gt; crayon &gt; Nouvelle version.</span></div>`;
+}
 function header(titre, actions) {
-  return `<header class="hdr"><div class="hdr-top"><span class="date">${esc(dateDuJour())}</span>${syncHtml()}</div>` +
+  return alerteScript() + `<header class="hdr"><div class="hdr-top"><span class="date">${esc(dateDuJour())}</span>${syncHtml()}</div>` +
     (actions ? `<div class="titre-ligne"><h1>${titre}</h1><div class="titre-actions">${actions}</div></div>` : `<h1>${titre}</h1>`) +
     `</header>`;
 }
@@ -945,13 +1046,31 @@ function listHtml() {
     (items.length > max ? `<p class="more">+ ${items.length - max} autres : affinez la recherche</p>` : '');
 }
 
+/** Compteur des pointés du jour (chaque numéro compte : colis d'absents et hors liste compris). */
+function comptePointes() {
+  const l = S.passages.filter(p => !String(p.statut || '').startsWith('Annulé'));
+  return {
+    total: l.length,
+    absents: l.filter(p => p.recuperePar).length,
+    hors: l.filter(p => estHorsListe(p)).length,
+    prio: l.filter(p => isP(p.numero)).length,
+    remis: l.filter(p => p.statut === STATUT_SERVI).length
+  };
+}
+function lignePointes() {
+  const c = comptePointes();
+  const det = [c.prio ? `${c.prio} prioritaire${c.prio > 1 ? 's' : ''}` : '', c.absents ? `${c.absents} colis d'absent${c.absents > 1 ? 's' : ''}` : '',
+    c.hors ? `${c.hors} hors liste` : ''].filter(Boolean).join(' · ');
+  return `<div class="compteur-pointes" role="status">${ic('users', 18, 2.4)} <b>${c.total}</b> pointé${c.total > 1 ? 's' : ''} aujourd'hui<span class="cp-sur"> sur ${S.benef.length} inscrits</span>${det ? `<span class="cp-det">${det}</span>` : ''}</div>`;
+}
 function viewPointage() {
   return `${header('Pointage')}
   <div class="stats">
-    <div class="stat"><span>Arrivés</span><b>${S.passages.length}</b></div>
+    <div class="stat"><span>Pointés</span><b>${comptePointes().total}</b><small class="stat-sur">sur ${S.benef.length} inscrits</small></div>
     <div class="stat"><span>Prochain n°</span><b class="ok">${nextNum(false)}</b></div>
     <div class="stat"><span>Prioritaires</span><b class="pc">${nextNum(true)}</b></div>
   </div>
+  ${(() => { const c = comptePointes(); const d = [c.prio ? c.prio + ' prio.' : '', c.absents ? c.absents + " colis d'absent" + (c.absents > 1 ? 's' : '') : '', c.hors ? c.hors + ' hors liste' : ''].filter(Boolean).join(' · '); return d ? `<p class="stats-det">dont ${d}</p>` : ''; })()}
   <div class="search">
     <label for="q">Rechercher un bénéficiaire</label>
     <div class="sbox">${ic('search', 22, 2)}<input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Nom ou prénom…" value="${esc(S.query)}"></div>
@@ -983,14 +1102,16 @@ function viewFiche() {
 
   let foot;
   if (p && p.recuperePar) {
-    foot = `<div class="preview ${isP(p.numero) ? 'prio' : ''}"><span>Récupéré avec le numéro de ${esc(p.recupereParNom)}</span><b>${esc(p.numero)}</b></div>` +
-      (p.statut === STATUT_ATTENTE ? `<button type="button" class="big danger" data-action="retirerColis" data-id="${esc(b.id)}">Retirer ce colis (pas récupéré)</button>` : '');
+    foot = `<div class="preview ${isP(p.numero) ? 'prio' : ''}"><span>Numéro du colis (récupéré par ${esc(p.recupereParNom)}${p.recupereParNum ? ', n° ' + esc(p.recupereParNum) : ''})</span><b>${esc(p.numero)}</b></div>` +
+      (p.statut === STATUT_ATTENTE ? `<button type="button" class="big danger" data-action="retirerColis" data-id="${esc(b.id)}">Retirer ce colis (pas récupéré)</button>`
+        : p.statut === STATUT_PAYE ? `<button type="button" class="big danger" data-action="remettre" data-num="${esc(p.numero)}">Annuler le paiement</button>`
+        : `<button type="button" class="big danger" data-action="remettre" data-num="${esc(p.numero)}">Colis pas remis finalement</button>`);
   } else if (p) {
     const colis = colisDe(p);
-    const listeColis = colis.map(x => `<div class="colis-ligne"><span>${ic('plus', 16, 2.6)} Colis de <b>${esc(`${x.nom} ${x.prenom}`.trim())}</b>${x.montant !== null && x.montant !== undefined ? ' · ' + euro(x.montant) : ''}</span>` +
-      (p.statut === STATUT_ATTENTE ? `<button type="button" class="link danger-link" data-action="retirerColis" data-id="${esc(x.id)}">Retirer</button>` : '') + `</div>`).join('');
-    foot = (colis.length ? `<div class="colis-bloc"><span class="k">Récupère aussi pour des absents</span>${listeColis}<span class="sub">Total à payer : <b>${euro(montantTotal(p))}</b></span></div>` : '') +
-      (p.statut === STATUT_ATTENTE && !estHorsListe(p) ? `<button type="button" class="big" style="background:#fff;color:var(--green-d);border:2px solid var(--green)" data-action="ouvrirProcuration" data-id="${esc(b.id)}">${ic('plus', 20, 2.4)} Récupère aussi le colis de…</button>` : '') +
+    const listeColis = colis.map(x => `<div class="colis-ligne"><span>${ic('plus', 16, 2.6)} Colis de <b>${esc(`${x.nom} ${x.prenom}`.trim())}</b> · <b>n° ${esc(x.numero)}</b> · ${esc(libelleStatut(x))}</span>` +
+      (x.statut === STATUT_ATTENTE ? `<button type="button" class="link danger-link" data-action="retirerColis" data-id="${esc(x.id)}">Retirer</button>` : '') + `</div>`).join('');
+    foot = (colis.length ? `<div class="colis-bloc"><span class="k">Récupère aussi pour des absents</span>${listeColis}<span class="sub">Chaque colis a son numéro : il passe séparément à la caisse et au colis.</span></div>` : '') +
+      (!estHorsListe(p) ? `<button type="button" class="big" style="background:#fff;color:var(--green-d);border:2px solid var(--green)" data-action="ouvrirProcuration" data-id="${esc(b.id)}">${ic('plus', 20, 2.4)} Récupère aussi le colis de…</button>` : '') +
       `<div class="preview ${isP(p.numero) ? 'prio' : ''}"><span>Numéro attribué</span><b>${esc(p.numero)}</b></div>` +
       (p.statut === STATUT_ATTENTE ? `<button type="button" class="big danger" data-action="annuler" data-num="${esc(p.numero)}">Annuler le pointage</button>`
         : p.statut === STATUT_PAYE ? `<button type="button" class="big danger" data-action="remettre" data-num="${esc(p.numero)}">Annuler le paiement</button>`
@@ -1004,7 +1125,7 @@ function viewFiche() {
   }
 
   return `<header class="top">
-    <button type="button" class="iconbtn" data-action="go" data-view="${S.retour === 'benef' || S.retour === 'file' ? S.retour : 'pointage'}" aria-label="Retour">${ic('back', 26)}</button>
+    <button type="button" class="iconbtn" data-action="go" data-view="${S.retour === 'benef' || S.retour === 'file' || S.retour === 'doublons' ? S.retour : 'pointage'}" aria-label="Retour">${ic('back', 26)}</button>
     <span class="toptitle">Fiche bénéficiaire</span>
   </header>
   <div class="ident">
@@ -1065,13 +1186,14 @@ function viewProcuration() {
   const t = S.procuration && benefOf(S.procuration.id);
   const p = t && passageOf(t.id);
   if (!t || !p || p.recuperePar) { S.view = 'pointage'; return viewPointage(); }
+  const prochain = nextNum(false), prochainP = nextNum(true);
   return `<header class="top">
     <button type="button" class="iconbtn" data-action="retourProcuration" aria-label="Retour">${ic('back', 26)}</button>
     <h1 class="h2">Colis d'un absent</h1>
   </header>
   <div class="ins-intro">
     <b>N° ${esc(p.numero)} · ${esc(fullName(t))}</b>
-    <span class="sub">récupère aussi le colis de la personne choisie : un seul passage en caisse, les montants s'additionnent. Si l'absent est prioritaire, ils passent tous les deux en numéro P.</span>
+    <span class="sub">récupère aussi le colis de la personne choisie. Ce colis reçoit <b>son propre numéro</b> (le suivant : n° ${esc(prochain)}, ou ${esc(prochainP)} si l'absent est prioritaire) et passe séparément à la caisse et au colis.</span>
   </div>
   <div class="search">
     <label for="qp">Personne absente</label>
@@ -1083,8 +1205,6 @@ async function choisirColis(idAbsent) {
   const t = S.procuration && benefOf(S.procuration.id);
   const a = benefOf(idAbsent);
   if (!t || !passageOf(t.id) || !a || S.busy) return;
-  const passeP = a.prioritaire && !isP(passageOf(t.id).numero);
-  if (passeP && !confirm(`${fullName(a)} est prioritaire : ${fullName(t)} passera en numéro P (prioritaire) et ne gardera pas le n° ${passageOf(t.id).numero}. Continuer ?`)) return;
   S.busy = true;
   await chaine; // attend les enregistrements en cours (dont le pointage qui vient d'être fait)
   toast('Ajout du colis…');
@@ -1095,8 +1215,7 @@ async function choisirColis(idAbsent) {
     const depuis = S.procuration.depuis;
     S.view = depuis === 'pointage' || depuis === 'file' ? depuis : 'fiche'; S.ficheId = t.id; S.procuration = null;
     appliquer(r.etat);
-    toast(r.ancien ? `${fullName(t)} passe du n° ${r.ancien} au n° ${r.numero} (prioritaire) · colis de ${fullName(a)} ajouté`
-                   : `Colis de ${fullName(a)} ajouté au n° ${r.numero}`);
+    toast(`Colis de ${fullName(a)} : n° ${r.numero} (récupéré par ${fullName(t)})`);
   } catch (e) { toast(msg(e)); charger(true); }
   finally { S.busy = false; }
 }
@@ -1237,7 +1356,7 @@ function rowQueue(p) {
   const nouveau = S.nouveaux && S.nouveaux.has(p.numero) ? 'nouveau' : '';
   return `<div class="row ${prio && !servi ? 'prio' : ''} ${nouveau}">
     <span class="qnum ${prio ? 'prio' : ''}">${esc(p.numero)}</span>
-    ${bq ? `<button type="button" class="row-main" data-action="fiche" data-id="${esc(p.id)}" aria-label="Ouvrir la fiche de ${esc(`${p.nom} ${p.prenom}`.trim())}">` : '<div class="row-main static">'}<span class="name">${esc(`${p.nom} ${p.prenom}`.trim())}</span><span class="sub">${sub}${colisDe(p).length ? ' · total ' + euro(montantTotal(p)) : ''}</span>${colisHtml(p)}${tagHorsListe(p)}${tagDroits(bq)}${tagDette(bq)}${tagRegime(bq)}${bq ? '</button>' : '</div>'}
+    ${bq ? `<button type="button" class="row-main" data-action="fiche" data-id="${esc(p.id)}" aria-label="Ouvrir la fiche de ${esc(`${p.nom} ${p.prenom}`.trim())}">` : '<div class="row-main static">'}<span class="name">${esc(`${p.nom} ${p.prenom}`.trim())}</span><span class="sub">${sub}</span>${colisHtml(p)}${tagHorsListe(p)}${tagDroits(bq)}${tagDette(bq)}${tagRegime(bq)}${bq ? '</button>' : '</div>'}
     ${action}</div>`;
 }
 
@@ -1259,7 +1378,7 @@ function vuePostes(aServir) {
       <div class="pc-haut"><span class="pc-poste">${esc(nom)}</span><span class="qnum ${isP(p.numero) ? 'prio' : ''}">${esc(p.numero)}</span>
         <span class="pc-nom">${nomDe(p)}</span></div>
       ${ficheColis(benefOf(p.id))}
-      ${colisDe(p).map(x => `<div class="absent-colis"><span class="ac-titre">${ic('plus', 15, 2.8)} Colis de ${esc(`${x.nom} ${x.prenom}`.trim())} <small>(absent)</small></span>${ficheColis(benefOf(x.id))}</div>`).join('')}
+      ${colisHtml(p) ? `<div class="tags">${colisHtml(p)}</div>` : ''}
       <div class="pc-btns">
         <button type="button" class="pc-remis" data-action="servi" data-num="${esc(p.numero)}">${ic('check', 20, 2.6)} Colis remis</button>
         <button type="button" class="pc-liberer" data-action="poste" data-num="${esc(p.numero)}" data-poste="">Libérer</button>
@@ -1271,23 +1390,25 @@ function vuePostes(aServir) {
   const aPreparer = aServir.filter(p => !p.poste);
   const lignes = aPreparer.map(p => {
     const b = benefOf(p.id);
-    return `<div class="prep-ligne ${S.nouveaux && S.nouveaux.has(p.numero) ? 'nouveau' : ''}">
+    return `<div class="prep-ligne ${S.nbPostes ? '' : 'directe'} ${S.nouveaux && S.nouveaux.has(p.numero) ? 'nouveau' : ''}">
       <div class="pl-haut"><span class="qnum ${isP(p.numero) ? 'prio' : ''}">${esc(p.numero)}</span>
         <div class="pl-txt"><span class="name">${nomDe(p)}</span>
-          <span class="sub">payé à ${heure(p.paye)}${colisDe(p).length ? ` · <b>${colisDe(p).length + 1} colis</b>` : ''}</span>
-          ${resumeColis(b)}
-          ${colisDe(p).map(x => `<span class="sub pl-abs">${ic('plus', 13, 2.8)} Colis de <b>${esc(`${x.nom} ${x.prenom}`.trim())}</b></span>${resumeColis(benefOf(x.id))}`).join('')}</div></div>
-      ${boutonsPostes(p)}
+          <span class="sub">payé à ${heure(p.paye)}${estHorsListe(p) ? ' · hors liste' : ''}</span>
+          ${S.nbPostes ? resumeColis(b) : ''}
+          ${colisHtml(p)}</div></div>
+      ${S.nbPostes ? boutonsPostes(p)
+        : `${ficheColis(b)}<button type="button" class="pl-remis" data-action="servi" data-num="${esc(p.numero)}">${ic('check', 20, 2.6)} Colis remis</button>`}
     </div>`;
   }).join('');
 
   return `<div class="postes-reglage">
-      <span>${ic('colis', 18, 2.2)} Postes de préparation</span>
-      <span class="pr-pm"><button type="button" data-action="postesMoins" aria-label="Un poste de moins" ${S.nbPostes <= 1 ? 'disabled' : ''}>−</button><b>${S.nbPostes}</b>
+      <span>${ic('colis', 18, 2.2)} Postes de préparation${S.nbPostes ? '' : ' <small class="pr-aucun">(aucun)</small>'}</span>
+      <span class="pr-pm"><button type="button" data-action="postesMoins" aria-label="Un poste de moins" ${S.nbPostes <= 0 ? 'disabled' : ''}>−</button><b>${S.nbPostes}</b>
         <button type="button" data-action="postesPlus" aria-label="Un poste de plus" ${S.nbPostes >= 9 ? 'disabled' : ''}>+</button></span>
     </div>
     ${enCours ? `<p class="sous-titre" style="margin:4px 20px 6px">En préparation</p><div class="postes-liste">${enCours}</div>` : ''}
-    <p class="postes-libres">${libres.length ? `Libres : ${libres.map(esc).join(', ')}` : 'Tous les postes sont occupés'}</p>
+    ${S.nbPostes ? `<p class="postes-libres">${libres.length ? `Libres : ${libres.map(esc).join(', ')}` : 'Tous les postes sont occupés'}</p>`
+      : ''}
     <p class="sous-titre" style="margin:4px 20px 6px">À préparer · ${aPreparer.length}</p>
     <div class="prep-liste">${lignes || `<p class="empty">${aServir.length ? 'Tous les colis payés sont en préparation.' : 'Les personnes apparaissent ici dès qu\u2019elles ont payé à la caisse.'}</p>`}</div>`;
 }
@@ -1316,7 +1437,7 @@ function viewFile() {
   const nomDe = p => esc(`${p.nom} ${p.prenom}`.trim());
   const carte = (p, lbl, bouton, extra) => {
     const total = montantTotal(p);
-    const details = [isP(p.numero) ? 'Prioritaire' : '', S.tab === 'aservir' ? '' : foyerTxt(benefOf(p.id)), total !== null ? (colisDe(p).length ? `Total ${euro(total)}` : euro(total)) : '']
+    const details = [isP(p.numero) ? 'Prioritaire' : '', S.tab === 'aservir' ? '' : foyerTxt(benefOf(p.id)), total !== null ? euro(total) : '']
       .filter(Boolean).join(' · ') || `Arrivée ${heure(p.arrivee)}`;
     const pourColis = S.tab === 'aservir';
     const tags = colisHtml(p) + tagHorsListe(p) + tagDroits(benefOf(p.id)) + tagDette(benefOf(p.id)) + (pourColis ? '' : tagRegime(benefOf(p.id)));
@@ -1345,7 +1466,7 @@ function viewFile() {
     const next = attente[0];
     nextHtml = next
       ? carte(next, 'Prochain à la caisse', `<button type="button" data-action="paye" data-num="${esc(next.numero)}">${ic('check', 20, 2.6)} Payé</button>`,
-          benefOf(next.id) ? `<button type="button" class="next-colis" data-action="ouvrirProcuration" data-id="${esc(next.id)}">${ic('plus', 16, 2.6)} Récupère aussi le colis d'un absent</button>` : '')
+          benefOf(next.id) && !next.recuperePar ? `<button type="button" class="next-colis" data-action="ouvrirProcuration" data-id="${esc(next.id)}">${ic('plus', 16, 2.6)} Récupère aussi le colis d'un absent</button>` : '')
       : `<section class="next vide" aria-label="Prochain à la caisse"><span class="lbl">Prochain à la caisse</span><span class="n">Personne en attente</span></section>`;
     liste = attente.slice(1);
     vide = attente.length ? 'Personne d’autre en attente.' : 'La file est vide.';
@@ -1356,7 +1477,7 @@ function viewFile() {
 
   // Boutons du rapport en haut de l'écran, toujours accessibles sans faire défiler
   const actionsRapport = S.passages.length
-    ? `<button type="button" class="btn-rapport" data-action="cloturer" aria-label="Clôturer la distribution et créer le rapport PDF">${ic('doc', 18)} Rapport PDF</button>` +
+    ? `<button type="button" class="btn-rapport" data-action="cloturer" aria-label="Clôturer la distribution et créer le rapport PDF et Excel">${ic('doc', 18)} Rapport</button>` +
       (S.dernierRapport ? `<button type="button" class="lien-rapport" data-action="ouvrirRapport">Voir le rapport du jour</button>` : '')
     : '';
   return `${header("File d'attente", actionsRapport)}
@@ -1365,17 +1486,70 @@ function viewFile() {
       .map(([t, icone, nom, n]) => `<button type="button" role="tab" aria-selected="${S.tab === t}" data-action="tab" data-tab="${t}" aria-label="${nom} : ${n}">
         <span class="t-haut">${ic(icone, 20, 2.2)}<span class="t-nb">${n}</span></span><span>${nom}</span></button>`).join('')}
   </div>
+  ${S.tab === 'aservir' ? '' : lignePointes()}
+  ${bandeauGestion()}
   ${nextHtml}
   ${S.tab === 'attente' && attente.length >= 2 ? `<div class="fin-file" style="padding-bottom:6px"><button type="button" class="fin-btn" data-action="reorg">${ic('deplacer', 18)} Modifier l'ordre de la file</button></div>` : ''}
   <div class="list list-file ${densite(liste.length)}">${lignes}</div>
   ${S.passages.length ? `<div class="fin-file ${densite(liste.length) ? 'serre' : ''}">
     <button type="button" class="fin-btn bleu" data-action="imprimerPreparation">${ic('imprimer', 18)} Imprimer la feuille de préparation</button>
     <button type="button" class="fin-btn bleu" data-action="preparation">${ic('colis', 18)} Feuille de préparation (PDF)</button>
-    <button type="button" class="fin-btn" data-action="cloturer">${ic('doc', 18)} Clôturer · rapport PDF</button>
+    <button type="button" class="fin-btn" data-action="cloturer">${ic('doc', 18)} Clôturer · rapport PDF + Excel</button>
     ${S.dernierRapport ? `<button type="button" class="fin-btn" data-action="ouvrirRapport">${ic('doc', 18)} Voir le rapport du jour</button>` : ''}
     <button type="button" class="fin-btn danger" data-action="reinit">Réinitialiser la file</button>
   </div>` : ''}
   ${nav()}`;
+}
+
+/* ---------- Gestion de la file (un seul téléphone) + historique ---------- */
+function bandeauGestion() {
+  const hist = `<button type="button" data-action="historique">${ic('clock', 16, 2.4)} Historique</button>`;
+  if (jeGere()) return `<div class="gestion moi" role="status"><span class="g-txt"><b>Vous gérez la file</b> · ${esc(APPAREIL.nom || 'ce téléphone')}</span>
+    ${hist}<button type="button" data-action="libererGestion">Libérer</button></div>`;
+  const qui = S.gestion ? `gérée par « ${esc(S.gestion.nom)} »` : 'personne ne gère la file';
+  return `<div class="gestion autre" role="status" title="Pointer, « Payé » et « Colis remis » restent possibles."><span class="g-txt"><b>Lecture seule</b> · ${qui}</span>
+    ${hist}<button type="button" data-action="prendreGestion">Gérer la file</button></div>`;
+}
+async function prendreGestion() {
+  if (S.busy) return;
+  if (!APPAREIL.nom && !demanderNomAppareil()) return;
+  const msgConf = S.gestion && S.gestion.id !== APPAREIL.id
+    ? `« ${S.gestion.nom} » gère actuellement la file.\n\nPrendre la gestion sur ce téléphone (« ${APPAREIL.nom} ») ? L'autre téléphone passera en lecture seule. Ce changement est noté dans l'historique.`
+    : `Gérer la file sur ce téléphone (« ${APPAREIL.nom} ») ?\n\nVous serez le seul à pouvoir insérer, changer l'ordre, annuler un pointage ou un paiement, et réinitialiser.`;
+  if (!confirm(msgConf)) return;
+  S.busy = true;
+  try { const r = await api('prendreGestion'); appliquer(r.etat); toast('Vous gérez la file sur ce téléphone.'); }
+  catch (e) { toast(msg(e)); }
+  finally { S.busy = false; }
+}
+async function libererGestion() {
+  if (S.busy || !confirm('Ne plus gérer la file sur ce téléphone ?\nUn autre téléphone pourra alors la prendre.')) return;
+  S.busy = true;
+  try { const r = await api('libererGestion'); appliquer(r.etat); toast('Gestion de la file libérée.'); }
+  catch (e) { toast(msg(e)); }
+  finally { S.busy = false; }
+}
+async function ouvrirHistorique() {
+  S.view = 'historique'; S.historique = null; render(); scrollTop();
+  try { S.historique = await api('getHistorique'); }
+  catch (e) { S.historique = []; toast(msg(e)); }
+  if (S.view === 'historique') render();
+}
+function viewHistorique() {
+  const q = norm(S.queryH || '');
+  const l = (S.historique || []).filter(h => !q || norm(`${h.numero} ${h.personne} ${h.tel} ${h.action} ${h.detail}`).includes(q));
+  const lignes = S.historique === null ? '<p class="empty">Chargement…</p>'
+    : !l.length ? `<p class="empty">${S.historique.length ? 'Aucune ligne ne correspond.' : "Aucune modification aujourd'hui."}</p>`
+    : `<ul class="hist">${l.map(h => `<li class="${h.moi ? 'moi' : ''}"><span class="h-heure">${esc(String(h.heure).slice(0, 5))}</span>
+        <span class="h-action">${h.numero ? `<span class="h-num">${esc(h.numero)}</span>` : ''}${esc(h.action)}${h.personne ? ' · ' + esc(h.personne) : ''}</span>
+        <span class="h-sub">par <b>${esc(h.tel)}</b>${h.moi ? ' (ce téléphone)' : ''}${h.detail ? ' · ' + esc(h.detail) : ''}</span></li>`).join('')}</ul>`;
+  return `<header class="top">
+    <button type="button" class="iconbtn" data-action="go" data-view="file" aria-label="Retour">${ic('back', 26)}</button>
+    <h1 class="h2">Historique du jour</h1>
+  </header>
+  <div class="hist-outils"><input id="qh" type="search" placeholder="Numéro, nom, téléphone…" value="${esc(S.queryH)}" autocomplete="off">
+    <button type="button" class="fin-btn" style="flex:0 0 auto" data-action="historique">${ic('sync', 18)} Actualiser</button></div>
+  ${lignes}`;
 }
 
 /* ---------- 4. Nouveau / modifier ---------- */
@@ -1543,12 +1717,50 @@ function viewBenef() {
     <button type="button" data-action="filtreB" data-f="tous" aria-pressed="${S.filtreB !== 'renouveler'}">Tous · ${S.benef.length}</button>
     <button type="button" data-action="filtreB" data-f="renouveler" aria-pressed="${S.filtreB === 'renouveler'}">À renouveler · ${nbRenouv}</button>
   </div>
-  <p class="count">${S.benef.length} bénéficiaire(s) · dont ${nbPrio} prioritaire(s)${nbExp ? ` · ${nbExp} aide(s) expirée(s)` : ''}</p>
+  <p class="count">${S.benef.length} bénéficiaire(s) · dont ${nbPrio} prioritaire(s)${nbExp ? ` · ${nbExp} aide(s) expirée(s)` : ''}
+    · <button type="button" class="link" data-action="doublons">${ic('users', 15, 2.4)} Doublons possibles</button></p>
   <div class="list" id="listb">${listeGestionHtml()}</div>
-  <p class="more">Version de l'application : ${VERSION_APPLI}</p>
+  <p class="more">Version de l'application : ${VERSION_APPLI}<br>Adresse du script : …${esc(API_URL.replace(/\/exec$/, '').slice(-8))}/exec<br>Version du script Google : ${esc(S.versionScript || 'ancienne (pas à jour)')}${S.versionScript === VERSION_SCRIPT_ATTENDUE ? ' ✓' : ` – attendue : ${VERSION_SCRIPT_ATTENDUE}`}</p>
   <button type="button" class="link" style="margin:0 20px 12px" data-action="deconnexion">Se déconnecter de ce téléphone</button>
   ${S.benef.length ? `<button type="button" class="link danger-link" style="margin:0 20px 12px" data-action="vider">Supprimer toute la liste</button>` : ''}
   ${nav()}`;
+}
+
+/* ---------- Doublons possibles (liste seulement, rien n'est modifié) ---------- */
+async function ouvrirDoublons() {
+  S.view = 'doublons'; S.doublons = null; render(); scrollTop();
+  try { S.doublons = await api('doublonsBeneficiaires'); }
+  catch (e) { S.doublons = { erreur: msg(e), groupes: [] }; }
+  if (S.view === 'doublons') render();
+}
+function viewDoublons() {
+  const d = S.doublons;
+  let corps;
+  if (!d) corps = '<p class="empty">Recherche des doublons…</p>';
+  else if (d.erreur) corps = `<p class="empty">${esc(d.erreur)}</p>`;
+  else if (!d.groupes.length) corps = `<p class="empty">${ic('check', 20, 2.6)} Aucun doublon probable parmi les ${d.total} bénéficiaires.</p>`;
+  else corps = `<p class="dbl-intro"><b>${d.groupes.length}</b> groupe(s) de fiches qui se ressemblent, sur ${d.total} bénéficiaires.
+      Rien n'est modifié ici : vérifiez, puis corrigez dans le Google Sheets (onglet « ${esc(d.onglet)} ») <b>et</b> dans l'Excel « Fiche_caisse ».</p>` +
+    d.groupes.map(g => `<section class="dbl-groupe">
+      <p class="dbl-raison">${ic('alert', 15, 2.4)} ${g.raisons.map(esc).join(' · ')}</p>
+      ${g.fiches.map(f => `<button type="button" class="dbl-fiche" data-action="fiche" data-id="${esc(f.id)}">
+        <span class="dbl-nom">${esc(`${f.nom} ${f.prenom}`.replace(/\s+/g, ' ').trim())}${f.prioritaire ? ' <span class="badge">Prioritaire</span>' : ''}</span>
+        <span class="dbl-ligne">Ligne ${esc(f.ligne)} du Google Sheets</span>
+        <span class="dbl-det">${[f.foyer ? `Foyer ${f.foyer} pers.` : '', f.montant !== null && f.montant !== undefined && f.montant !== '' ? euro(f.montant) : '',
+          f.validite ? `valide jusqu'au ${dateFr(f.validite)}` : 'validité non renseignée'].filter(Boolean).map(esc).join(' · ')}</span>
+        ${f.pointeAujourdhui ? `<span class="dbl-pointe">Pointé aujourd'hui · n° ${esc(f.pointeAujourdhui)}</span>` : ''}
+      </button>`).join('')}
+    </section>`).join('') +
+    `<p class="dbl-aide"><b>Pour corriger :</b> gardez la fiche écrite comme dans l'Excel. Supprimez l'autre ligne dans le Google Sheets
+      (clic droit sur le numéro de ligne &gt; Supprimer la ligne), ou corrigez son orthographe. Corrigez aussi l'Excel s'il contient les deux
+      orthographes : sinon la prochaine synchro recréera la fiche en trop. Évitez de supprimer une fiche pointée aujourd'hui.</p>`;
+  return `<header class="top">
+    <button type="button" class="iconbtn" data-action="go" data-view="benef" aria-label="Retour">${ic('back', 26)}</button>
+    <h1 class="h2">Doublons possibles</h1>
+  </header>
+  <div class="dbl">${corps}
+    ${d ? `<button type="button" class="fin-btn" style="margin:4px 0 16px" data-action="doublons">${ic('sync', 18)} Relancer la recherche</button>` : ''}
+  </div>`;
 }
 
 function ouvrirRapport(url) {
@@ -1621,20 +1833,21 @@ async function cloturer() {
   await chaine; // attend la fin des enregistrements en cours
   const servisP = S.passages.filter(p => p.statut === STATUT_SERVI);
   const servis = servisP.length;
-  const procu = servisP.reduce((n, p) => n + colisDe(p).length, 0);
+  const procu = servisP.filter(p => p.recuperePar).length;
   const payes = S.passages.filter(p => p.statut === STATUT_PAYE).length;
   const attente = S.passages.filter(p => p.statut === STATUT_ATTENTE).length;
   const avert = (attente ? `\n\nAttention : ${attente} personne(s) pas encore passée(s) à la caisse.` : '') +
     (payes ? `\n\nAttention : ${payes} personne(s) ont payé mais n'ont pas reçu leur colis.` : '');
-  if (!confirm(`Clôturer la distribution et créer le rapport PDF ?\n\n${servis} colis remis${procu ? ` (+ ${procu} récupéré(s) pour des absents)` : ''}.${avert}\n\nLa file d'attente n'est pas modifiée.`)) return;
+  if (!confirm(`Clôturer la distribution et créer le rapport (PDF + Excel) ?\n\n${servis} colis remis${procu ? ` (dont ${procu} récupéré(s) pour des absents)` : ''}.${avert}\n\nLa file d'attente n'est pas modifiée.`)) return;
   S.busy = true;
-  toast('Création du rapport PDF… (quelques secondes)');
+  toast('Création du rapport PDF + Excel… (quelques secondes)');
   try {
     const r = await api('cloturerDistribution');
     appliquer(r.etat);
     const mail = r.emailErreur ? ` · e-mail NON envoyé : ${r.emailErreur}`
       : r.emailDestinataires ? ` · envoyé par e-mail (${r.emailDestinataires} destinataire${r.emailDestinataires > 1 ? 's' : ''})` : '';
-    toast(`Rapport créé : ${r.servis} colis remis, encaissé ${euro(r.totalColis)}${mail}`, { label: 'Ouvrir', fn: () => ouvrirRapport(r.url) });
+    const xl = r.excelErreur ? ` · Excel NON créé : ${r.excelErreur}` : r.excelUrl ? ' · PDF + Excel' : '';
+    toast(`Rapport créé : ${r.servis} colis remis, encaissé ${euro(r.totalColis)}${xl}${mail}`, { label: 'Ouvrir', fn: () => ouvrirRapport(r.url) });
   } catch (e) { toast(msg(e)); }
   finally { S.busy = false; }
 }
@@ -2161,13 +2374,22 @@ $app.addEventListener('click', ev => {
   const t = ev.target.closest('[data-action]');
   if (!t || !$app.contains(t)) return;
   const d = t.dataset;
+  const RESERVE = ['reorg', 'ouvrirInsertion', 'ouvrirInsertionHors', 'inserer', 'reinit', 'remettre', 'annuler', 'retirerColis', 'reorgEnregistrer'];
+  if (RESERVE.includes(d.action) && !jeGere()) {
+    toast(S.gestion ? `Lecture seule : seul « ${S.gestion.nom} » peut modifier la file.` : 'Appuyez d\u2019abord sur « Gérer la file » (écran File d\u2019attente).');
+    return;
+  }
   switch (d.action) {
+    case 'prendreGestion': prendreGestion(); break;
+    case 'libererGestion': libererGestion(); break;
+    case 'historique': ouvrirHistorique(); break;
+    case 'doublons': ouvrirDoublons(); break;
     case 'go':
       if (d.view === 'nouveau') openForm(null);
       else { S.view = d.view; render(); scrollTop(); }
       break;
     case 'fiche':
-      if (S.view === 'pointage' || S.view === 'benef' || S.view === 'file') S.retour = S.view;
+      if (S.view === 'pointage' || S.view === 'benef' || S.view === 'file' || S.view === 'doublons') S.retour = S.view;
       S.ficheId = d.id; S.view = 'fiche'; render(); scrollTop();
       break;
     case 'pointer': pointer(d.id); break;
@@ -2177,7 +2399,7 @@ $app.addEventListener('click', ev => {
     case 'retourProcuration': S.view = (S.procuration && S.procuration.depuis) || 'fiche'; S.procuration = null; render(); scrollTop(); break;
     case 'paye': changerStatut('marquerPaye', d.num); break;
     case 'poste': attribuerPoste(d.num, d.poste || ''); break;
-    case 'postesMoins': if (S.nbPostes > 1) { S.nbPostes--; memoriserNbPostes(S.nbPostes); render(); } break;
+    case 'postesMoins': if (S.nbPostes > 0) { S.nbPostes--; memoriserNbPostes(S.nbPostes); render(); } break;
     case 'postesPlus': if (S.nbPostes < 9) { S.nbPostes++; memoriserNbPostes(S.nbPostes); render(); } break;
     case 'servi': changerStatut('marquerServi', d.num); break;
     case 'remettre': changerStatut('remettreEnAttente', d.num); break;
@@ -2220,8 +2442,6 @@ $app.addEventListener('click', ev => {
     case 'cloturer': cloturer(); break;
     case 'preparation': feuillePreparation(); break;
     case 'imprimerPreparation': ouvrirImpression(); break;
-    case 'imprimer': imprimerMaintenant(); break;
-    case 'fermerImpression': fermerImpression(); break;
     case 'ouvrirRapport': if (S.dernierRapport) ouvrirRapport(S.dernierRapport.url); break;
     case 'rapide': pointerRapide(); break;
     case 'synchro': synchroniser(); break;
@@ -2241,6 +2461,7 @@ $app.addEventListener('click', ev => {
 $app.addEventListener('input', ev => {
   if (ev.target.id === 'q') { S.query = ev.target.value; el('list').innerHTML = listHtml(); }
   if (ev.target.classList && ev.target.classList.contains('f-cafe')) { const blc = el('f-capsules-bloc'); if (blc) blc.hidden = ev.target.value !== 'Capsules'; }
+  if (ev.target.id === 'qh') { S.queryH = ev.target.value; render(); }
   if (ev.target.id === 'qp') { S.queryP = ev.target.value; el('listp').innerHTML = listeProcurationHtml(); }
   if (ev.target.id === 'qb') { S.queryB = ev.target.value; el('listb').innerHTML = listeGestionHtml(); }
   if (ev.target.id === 'imp-text') { S.imp.texte = ev.target.value; S.imp.nomFichier = ''; }
@@ -2277,6 +2498,10 @@ function signatureFile(passages) { return JSON.stringify(passages.map(p => [p.nu
 async function actualiserFile() {
   try {
     const etat = await api('getFile');
+    const gAvant = JSON.stringify(S.gestion);
+    if (etat.gestion !== undefined) S.gestion = etat.gestion;
+    const vAvant = S.versionScript; S.versionScript = etat.script || '';
+    if (JSON.stringify(S.gestion) !== gAvant || vAvant !== S.versionScript) render(); // un autre téléphone a pris ou libéré la gestion
     const avant = signatureFile(S.passages) + signatureFile(S.procurations);
     const ancProc = S.procurations;
     const apres = fusionnerEnCours(separerPassages(etat.passages || []));
